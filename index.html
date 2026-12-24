@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tempting is the quiz where being wrong is the assignment: students write the tempting wrong answer, the class votes, and the teacher gets a map of the class’s own misconceptions.">
+  <meta name="theme-color" content="#f7f1e3">
+  <title>Tempting — the quiz where being wrong is the assignment</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d1b18'/%3E%3Cpath d='M20 26h24M20 38h16' stroke='%23f4c95d' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='38' r='5' fill='%23d0542f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="?view=home" aria-label="Tempting home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="38" height="38" role="img" aria-label="Tempting mark"><rect width="48" height="48" rx="13" fill="currentColor"/><path d="M14 19h20M14 29h12" stroke="#f4c95d" stroke-width="4.5" stroke-linecap="round"/><circle cx="35" cy="30" r="5" fill="#d0542f"/></svg></span>
+      <span class="brand-text"><span class="brand-name">Tempting</span><span class="brand-tag">Being wrong is the assignment.</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="?view=home" data-nav="home">Home</a>
+      <a href="?view=teacher" data-nav="teacher">Teacher board</a>
+      <a href="?view=join" data-nav="join">Join</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="homeView" class="view">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">A ConstructEd 2026 prototype · education</p>
+          <h1>The quiz where <span class="hl">being wrong</span> is the assignment.</h1>
+          <p class="lede">Most tools ask students to pick the right answer — or to explain why they got it. Tempting asks them to <strong>write the trap</strong>: the wrong answer a classmate would fall for, and the flawed rule that makes it feel right. The class votes on which trap would fool most. The teacher gets a map of the class’s own misconceptions.</p>
+          <div class="hero-cta">
+            <button type="button" class="btn btn-primary" data-action="demo-session">Try the live demo board <span aria-hidden="true">→</span></button>
+            <a class="btn btn-ghost" href="?view=join">Join a live session</a>
+          </div>
+          <ul class="hero-points">
+            <li>Students generate the wrong answers; the app does not supply them</li>
+            <li>Peer temptation votes show which trap the class finds most tempting</li>
+            <li>Six concepts, a real-time board, a deterministic exit ticket — no runtime AI</li>
+          </ul>
+        </div>
+        <div class="hero-art" aria-label="Example student-written trap card">
+          <div class="mock-float mock-float-a" aria-hidden="true">7 of 12 votes</div>
+          <div class="mock-float mock-float-b" aria-hidden="true">Student-written</div>
+          <div class="mock-trap">
+            <div class="mock-top"><span>Adding fractions</span><span class="mock-badge">Most tempting</span></div>
+            <p class="mock-q">What is 1/2 + 1/3?</p>
+            <div class="mock-answer"><span>Tempting wrong answer</span><strong>2/5</strong></div>
+            <p class="mock-reason">“Add the tops and the bottoms: 1 + 1 = 2 and 2 + 3 = 5.”</p>
+            <div class="mock-bottom"><span>Written by a student</span><span class="mock-vote">This would fool most</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="how" aria-labelledby="how-title">
+        <div class="section-heading"><p class="eyebrow">How it works</p><h2 id="how-title">Wrong on purpose. Right by design.</h2></div>
+        <div class="steps">
+          <article class="step-card"><span class="step-index">01</span><h3>Write the trap</h3><p>Each student gets two concepts. They write one plausible wrong answer and the wrong rule that makes it tempting. Writing a good trap requires understanding the misconception, not just the correct answer.</p></article>
+          <article class="step-card"><span class="step-index">02</span><h3>Vote on what would fool the class</h3><p>Students see every trap anonymously — except their own cards are marked. One vote per concept. Counts stay hidden until you vote, so the first votes do not create a bandwagon.</p></article>
+          <article class="step-card"><span class="step-index">03</span><h3>Teach from the class’s own ideas</h3><p>The teacher board shows the top trap per concept, the vote share, the expert key, and a ten-minute next move. A short exit ticket on six new items shows who escaped.</p></article>
+        </div>
+      </section>
+
+      <section class="why" aria-labelledby="why-title">
+        <div class="why-copy">
+          <p class="eyebrow">Why it is different</p>
+          <h2 id="why-title">Most tools diagnose students. Tempting asks them to <span class="hl">build the misconception.</span></h2>
+          <p>An answer-to-reason quiz still hands students the options. The interesting cognitive work is done by the item writer. Tempting moves that work to the student: to write a tempting wrong answer, you have to model how someone else thinks — and notice where the reasoning goes off the rails.</p>
+          <p>Peer temptation adds a second signal. A misconception that only an expert would predict may not be the one this class votes as most tempting. Whether peer temptation reliably tracks expert-valid traps is exactly what our Stage 1 validity study is designed to test; it has not been run yet.</p>
+        </div>
+        <div class="why-card">
+          <h3>What a judge can check</h3>
+          <ul class="check-list">
+            <li><span>01</span><div><strong>No authored content at runtime</strong><p>Students generate the traps. The server only validates lengths, rejects the correct answer, and counts votes.</p></div></li>
+            <li><span>02</span><div><strong>No LLM judge</strong><p>Votes and exit-ticket scoring are deterministic. The expert key is reference for the teacher, never shown to students.</p></div></li>
+            <li><span>03</span><div><strong>Auditable artifacts</strong><p>CSV and JSON include trap text, votes, authors and exit answers. A fresh clone can reproduce every demo number.</p></div></li>
+            <li><span>04</span><div><strong>Honest evaluation</strong><p>The only data shown in the demo is simulated and labelled. The classroom study is pre-specified (registration pending) and not run.</p></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cta-band">
+        <div><p class="eyebrow light">Sixty seconds, no class needed</p><h2>Run the simulated demo board.</h2><p>The demo seeds 12 simulated students, 24 traps, 72 peer votes and 72 exit-ticket answers — enough to explore every view without pretending these are real results.</p></div>
+        <div class="cta-band-actions"><button type="button" class="btn btn-light" data-action="demo-session">Load demo class</button><a class="btn btn-outline-light" href="?view=teacher">Open teacher board</a></div>
+      </section>
+    </section>
+
+    <section id="teacherView" class="view" hidden></section>
+    <section id="joinView" class="view" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>Tempting</strong> <span>·</span> being wrong is the assignment.</div>
+    <div class="footer-note">Built for ConstructEd 2026. Local-first classroom prototype. Nicknames only, no accounts, no ads, no student data sent anywhere.</div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

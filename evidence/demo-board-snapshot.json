@@ -1,0 +1,236 @@
+{
+  "generatedAt": "2026-12-23T22:34:53.727Z",
+  "seed": 123,
+  "note": "Synthetic mechanics snapshot. Not human data.",
+  "stats": {
+    "participants": 12,
+    "traps": 24,
+    "votes": 72,
+    "transferAnswers": 72
+  },
+  "authoringAdvantage": {
+    "authored": {
+      "n": 24,
+      "correct": 16,
+      "rate": 0.6666666666666666
+    },
+    "other": {
+      "n": 48,
+      "correct": 30,
+      "rate": 0.625
+    },
+    "delta": 0.04166666666666663
+  },
+  "concepts": [
+    {
+      "id": "fractions",
+      "topTrap": {
+        "wrongAnswer": "2/5",
+        "votes": 7,
+        "voteShare": 0.5833333333333334,
+        "author": "Maya R."
+      },
+      "totalVotes": 12,
+      "transfer": {
+        "itemId": "fractions-transfer",
+        "prompt": "What is 1/4 + 1/3?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "7/12"
+          },
+          {
+            "id": "b",
+            "text": "2/7"
+          },
+          {
+            "id": "c",
+            "text": "2/12"
+          },
+          {
+            "id": "d",
+            "text": "1/12"
+          }
+        ],
+        "answered": 12,
+        "correct": 5,
+        "escapedRate": 0.4166666666666667
+      }
+    },
+    {
+      "id": "algebra",
+      "topTrap": {
+        "wrongAnswer": "x = 14/3",
+        "votes": 6,
+        "voteShare": 0.5,
+        "author": "Maya R."
+      },
+      "totalVotes": 12,
+      "transfer": {
+        "itemId": "algebra-transfer",
+        "prompt": "Solve 2(x + 3) = 14 for x.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "x = 4"
+          },
+          {
+            "id": "b",
+            "text": "x = 8.5"
+          },
+          {
+            "id": "c",
+            "text": "x = 5.5"
+          },
+          {
+            "id": "d",
+            "text": "x = 10"
+          }
+        ],
+        "answered": 12,
+        "correct": 7,
+        "escapedRate": 0.5833333333333334
+      }
+    },
+    {
+      "id": "negatives",
+      "topTrap": {
+        "wrongAnswer": "-11",
+        "votes": 3,
+        "voteShare": 0.25,
+        "author": "Diego S."
+      },
+      "totalVotes": 12,
+      "transfer": {
+        "itemId": "negatives-transfer",
+        "prompt": "What is -7 + 12?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "-19"
+          },
+          {
+            "id": "c",
+            "text": "19"
+          },
+          {
+            "id": "d",
+            "text": "-5"
+          }
+        ],
+        "answered": 12,
+        "correct": 7,
+        "escapedRate": 0.5833333333333334
+      }
+    },
+    {
+      "id": "perimeter",
+      "topTrap": {
+        "wrongAnswer": "24 cm",
+        "votes": 6,
+        "voteShare": 0.5,
+        "author": "Aisha K."
+      },
+      "totalVotes": 12,
+      "transfer": {
+        "itemId": "perimeter-transfer",
+        "prompt": "A rectangle is 5 cm by 3 cm. What is its perimeter?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "16 cm"
+          },
+          {
+            "id": "b",
+            "text": "15 cm"
+          },
+          {
+            "id": "c",
+            "text": "8 cm"
+          },
+          {
+            "id": "d",
+            "text": "30 cm"
+          }
+        ],
+        "answered": 12,
+        "correct": 11,
+        "escapedRate": 0.9166666666666666
+      }
+    },
+    {
+      "id": "probability",
+      "topTrap": {
+        "wrongAnswer": "0",
+        "votes": 5,
+        "voteShare": 0.4166666666666667,
+        "author": "Liam M."
+      },
+      "totalVotes": 12,
+      "transfer": {
+        "itemId": "probability-transfer",
+        "prompt": "A fair coin has landed tails four times in a row. What is the probability of heads on the next flip?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "1/2"
+          },
+          {
+            "id": "b",
+            "text": "1/16"
+          },
+          {
+            "id": "c",
+            "text": "1/8"
+          },
+          {
+            "id": "d",
+            "text": "0"
+          }
+        ],
+        "answered": 12,
+        "correct": 7,
+        "escapedRate": 0.5833333333333334
+      }
+    },
+    {
+      "id": "correlation",
+      "topTrap": {
+        "wrongAnswer": "Breakfast causes higher scores.",
+        "votes": 6,
+        "voteShare": 0.5,
+        "author": "Sofia T."
+      },
+      "totalVotes": 12,
+      "transfer": {
+        "itemId": "correlation-transfer",
+        "prompt": "A study finds that students who sleep more get higher grades. What is the best conclusion?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Sleep is associated with higher grades, but the study does not prove that sleep causes them."
+          },
+          {
+            "id": "b",
+            "text": "Sleeping more causes higher grades."
+          },
+          {
+            "id": "c",
+            "text": "Sleep has no relationship with grades."
+          },
+          {
+            "id": "d",
+            "text": "All students should sleep more before tests."
+          }
+        ],
+        "answered": 12,
+        "correct": 9,
+        "escapedRate": 0.75
+      }
+    }
+  ]
+}

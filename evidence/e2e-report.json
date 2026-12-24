@@ -1,0 +1,211 @@
+{
+  "at": "2026-12-23T23:14:48.044Z",
+  "app": "http://127.0.0.1:4180/",
+  "demoCode": "RFA2L9",
+  "liveCode": "TMSEXU",
+  "checks": [
+    {
+      "name": "home headline names the inversion",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "home title names Tempting",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile home has no horizontal overflow",
+      "pass": true,
+      "detail": "389 vs 390"
+    },
+    {
+      "name": "demo board creates a session and renders six verdict cards",
+      "pass": true,
+      "detail": "RFA2L9"
+    },
+    {
+      "name": "demo board has the simulated-class notice",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "demo board marks a top tie instead of inventing a consensus",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "teacher key is stored for the demo session",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "demo stats are 12 participants, 24 traps, 72 votes, 72 exit answers",
+      "pass": true,
+      "detail": "[12,24,72,72]"
+    },
+    {
+      "name": "demo roster has 12 rows",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "authoring advantage panel is present in demo",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "demo exit-ticket escaped stats are rendered",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "projector mode hides author names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "projector mode hides the roster",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "projector mode can be turned off",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "demo JSON export downloads",
+      "pass": true,
+      "detail": "41120 bytes"
+    },
+    {
+      "name": "demo CSV export downloads",
+      "pass": true,
+      "detail": "8038 bytes"
+    },
+    {
+      "name": "JSON export is the 12/24/72/72 demo board",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV export has header and 24 trap rows",
+      "pass": true,
+      "detail": "lines=25"
+    },
+    {
+      "name": "new live session shows an empty board with a code",
+      "pass": true,
+      "detail": "TMSEXU"
+    },
+    {
+      "name": "join page accepts a nickname for the live session",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "student gets two authoring cards",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "student sees the write stage first",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "peer join returns a participant token",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "API peer joined and authored two traps",
+      "pass": true,
+      "detail": "algebra, negatives"
+    },
+    {
+      "name": "both traps pin and the student moves to voting",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "vote stage shows all six concepts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "peer traps create at least two votable cards",
+      "pass": true,
+      "detail": "2"
+    },
+    {
+      "name": "two UI votes are recorded and marked",
+      "pass": true,
+      "detail": "2"
+    },
+    {
+      "name": "teacher API sees the student traps and votes",
+      "pass": true,
+      "detail": "{\"participants\":2,\"traps\":4,\"votes\":2,\"transferAnswers\":0}"
+    },
+    {
+      "name": "teacher state without the teacher key is rejected",
+      "pass": true,
+      "detail": "403"
+    },
+    {
+      "name": "student state hides counts before a vote but shows them after",
+      "pass": true,
+      "detail": "{\"authored\":2,\"voted\":2,\"transferAnswered\":0}"
+    },
+    {
+      "name": "student state leaves out classmate names and expert key",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exit ticket has six new items",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exit ticket submits and shows a completion panel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exit ticket answers reach the teacher board (6 answers; 3 correct)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "deterministic exit ticket scores E2E Student 3 of 6",
+      "pass": true,
+      "detail": "3"
+    },
+    {
+      "name": "live board stats are 2 participants, 4 traps, 2 votes, 6 exit answers",
+      "pass": true,
+      "detail": "[2,4,2,6]"
+    },
+    {
+      "name": "live board roster includes both participants",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "live board hides the authoring-advantage panel at small n (6 answers)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no uncaught browser exceptions or console errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "errors": [],
+  "passed": 40,
+  "failed": 0
+}
