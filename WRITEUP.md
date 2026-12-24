@@ -60,7 +60,11 @@ The longer claim is deliberately modest: **the wrong answer can be the curriculu
 
 ## Links and disclosure
 
-**Demo:** run locally with **node server.mjs** and open http://127.0.0.1:4180/ (packaged with the submission). A public link will be added before submission.
+**Live demo:** https://tempting-constructed-2026.onrender.com/ — click **Load demo class** to explore the teacher board without an account. The free Render instance may take up to a minute to wake from sleep.
+
+**Source:** https://github.com/YouLine11/tempting-constructed-2026
+
+**Local:** run `node server.mjs` and open http://127.0.0.1:4180/ (packaged with the submission).
 
 **AI assistance:** DeepSeek Harness (DeepSeek V4.1 Flash) was my coding assistant for this project. I set the requirements and made the product and research decisions, tested the result, and chose what to submit. The assistant helped draft code, tests, copy and research summaries, and proposed an independent adversarial review; I reviewed the evidence and approved this submission. ConstructEd permits AI use and encourages disclosure; disclosure does not affect scoring.
 

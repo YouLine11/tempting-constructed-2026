@@ -36,15 +36,14 @@
 
 **Built with:** JavaScript, HTML, CSS, Node.js, in-memory sessions, localStorage, Chrome DevTools Protocol, Node test runner.
 
-## Links to attach before submitting
+## Live links and artifacts
 
-The only required item is the project write-up, but judges should be able to inspect and run the project. At 09:00 the entrant should choose one route:
+- **Live demo (zero-card Render free tier):** https://tempting-constructed-2026.onrender.com/ — click **Load demo class**. The instance may take up to a minute to wake from sleep.
+- **Public repo:** https://github.com/YouLine11/tempting-constructed-2026
+- **Packaged zip:** `tempting/dist/tempting-constructed-2026.zip`
+- **Screenshots:** `tempting/demo/` (home-desktop.png, demo-board.png, student-write.png, student-vote.png, student-exit.png, live-board.png).
 
-1. **Public repo (recommended):** create a public GitHub repo and push the contents of tempting/ (exclude .tmp, secrets, node_modules). Use the repo URL in the submission.
-2. **Static demo + server:** any static host serves the front end, but the live functions need **node server.mjs**. For a zero-setup judge experience, include the seeded demo and a short video (optional) showing the live student flow.
-3. **Zip attachment:** if the form allows a zip, attach the packaged project. The local package is at tempting/dist/tempting-constructed-2026.zip after the packaging step.
-
-No public commit, push, hosting or submission has been made by the overnight agent. Screenshots for the submission are in tempting/demo/ (home-desktop.png, demo-board.png, student-write.png, student-vote.png, student-exit.png, live-board.png).
+The demo is synthetic and labelled. No classroom data exists.
 
 ## Paste-ready write-up
 

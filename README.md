@@ -2,6 +2,9 @@
 
 **Tempting** is a local-first classroom prototype built for **ConstructEd 2026**. Students do not choose from ready-made answers. They write the tempting wrong answer and the flawed rule behind it. The class votes on which trap would fool most classmates. The teacher gets a live board of the class’s own misconceptions, a ten-minute next move for each concept, and a deterministic exit ticket to see who escaped.
 
+**Live demo:** https://tempting-constructed-2026.onrender.com/ (free Render instance; it may take up to a minute to wake). Click **Load demo class** for the seeded teacher board.  
+**Source:** https://github.com/YouLine11/tempting-constructed-2026
+
 ![Teacher board](demo/demo-board.png)
 
 ## Why this exists
@@ -15,7 +18,7 @@ The project is built around a simple inversion: **the app does not generate the 
 Requires Node.js 20+ and no third-party packages.
 
 ~~~powershell
-cd C:\Users\drago\dsh-holiday-ops\tempting
+cd tempting
 node server.mjs
 ~~~
 
