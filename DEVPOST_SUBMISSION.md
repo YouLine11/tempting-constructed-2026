@@ -28,7 +28,7 @@
 
 **Challenges I ran into:** Designing an assignment rule that gives every student two concepts while keeping every concept equally represented; making the vote feel anonymous without hiding it from the teacher; preventing bandwagon voting by hiding counts until a vote; keeping the student API from leaking classmate names, the expert key or locked trap edits; deciding how much to build for a five-day sprint without claiming outcomes we do not have.
 
-**What I'm proud of:** A specific combination — students author the tempting wrong answer plus the flawed rule, peers vote on temptation, and the teacher gets a class-authored map with an expert key, next moves and a transfer exit ticket. I did not find that exact combination in the visible field, while acknowledging the established roots in student-generated MCQs (e.g. PeerWise) and classroom voting. A live board a judge can run alone with the seeded demo (including an explicit four-way tie in adding negatives); projector mode; deterministic exit-ticket scoring; 10 Node tests and 40 browser checks passing with zero uncaught exceptions, including token-gated teacher access and immutable votes; a pre-specified pilot design with an explicit power simulation; a clear split between what is tested and what is only planned.
+**What I'm proud of:** A specific combination — students author the tempting wrong answer plus the flawed rule, peers vote on temptation, and the teacher gets a class-authored map with an expert key, next moves and a transfer exit ticket. I did not find that exact combination in the visible field, while acknowledging the established roots in student-generated MCQs (e.g. PeerWise) and classroom voting. A live board a judge can run alone with the seeded demo (including an explicit four-way tie in adding negatives); projector mode; deterministic exit-ticket scoring; 10 Node tests and a 40-check browser suite (rerun before submitting; it now also covers 390px/360px layout, the simulated-panel stamp and toast non-overlap), including token-gated teacher access and immutable votes; a pre-specified pilot design with an explicit power simulation; a clear split between what is tested and what is only planned.
 
 **What I learned:** Most “diagnose the reason” tools make the item writer do the cognitive work. Moving that work to the student changes both the data and the classroom conversation. I also learned to keep the demo obviously simulated and to call the authored-vs-other gap descriptive; a small generated number is not an efficacy result.
 
@@ -38,7 +38,7 @@
 
 ## Live links and artifacts
 
-- **Live demo (zero-card Render free tier):** https://tempting-constructed-2026.onrender.com/ — click **Load demo class**. The instance may take up to a minute to wake from sleep.
+- **Live demo (zero-card Render free tier):** https://tempting-constructed-2026.onrender.com/ — click Try the live demo board. The instance may take up to a minute to wake from sleep.
 - **Public repo:** https://github.com/YouLine11/tempting-constructed-2026
 - **Packaged zip:** `tempting/dist/tempting-constructed-2026.zip`
 - **Screenshots:** `tempting/demo/` (home-desktop.png, demo-board.png, student-write.png, student-vote.png, student-exit.png, live-board.png).
@@ -52,7 +52,7 @@ Use the contents of WRITEUP.md. It maps to all four judging criteria and keeps e
 ## Final human checklist
 
 - [ ] Read WRITEUP.md and this file; edit wording that does not sound like you.
-- [ ] Run node server.mjs and open http://127.0.0.1:4180/; click Load demo class, try projector mode, then start a live session and join on your phone using the printed network URL.
+- [ ] Run node server.mjs and open http://127.0.0.1:4180/; on the home page click Try the live demo board, try projector mode, then start a live session and join on your phone using the printed network URL.
 - [ ] Try one real student flow on the same Wi-Fi: join, write two traps, vote, submit the exit ticket. Confirm the teacher board updates.
 - [ ] Publish the project and replace the demo-link placeholder in the write-up. Add screenshots (demo-board.png is the strongest single image).
 - [ ] Log into Devpost, open ConstructEd 2026, create the submission, paste the write-up, add built-with tags, and submit before 2026-12-29 06:45 CET.
