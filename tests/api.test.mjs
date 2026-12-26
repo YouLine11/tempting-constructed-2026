@@ -1,3 +1,4 @@
+import { CONCEPTS } from '../concepts.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from '../server.mjs';
@@ -44,7 +45,7 @@ test('live session API: tokens, authoring, immutable vote/transfer, lock, privac
     assert.equal(noToken.json.error.code, 'PARTICIPANT_AUTH_REQUIRED');
     const denied = await api('POST', '/api/sessions/' + code + '/author', { participantId: p1.json.participantId, conceptId: notAssigned.id, wrongAnswer: 'x', reason: 'because' }, 403, p1Auth);
     assert.equal(denied.json.error.code, 'NOT_ASSIGNED');
-    const notWrong = await api('POST', '/api/sessions/' + code + '/author', { participantId: p1.json.participantId, conceptId: cA, wrongAnswer: info.json.concepts.find((c) => c.id === cA).correctAnswer, reason: 'It is correct.' }, 400, p1Auth);
+    const notWrong = await api('POST', '/api/sessions/' + code + '/author', { participantId: p1.json.participantId, conceptId: cA, wrongAnswer: CONCEPTS.find((c) => c.id === cA).correctAnswer, reason: 'It is correct.' }, 400, p1Auth);
     assert.equal(notWrong.json.error.code, 'NOT_WRONG');
     const equiv = await api('POST', '/api/sessions/' + code + '/author', { participantId: p1.json.participantId, conceptId: cA, wrongAnswer: '10/12', reason: 'Equivalent fraction.' }, 400, p1Auth);
     assert.equal(equiv.json.error.code, 'NOT_WRONG');
