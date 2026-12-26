@@ -71,12 +71,12 @@
           <p>Peer temptation adds a second signal. A misconception that only an expert would predict may not be the one this class votes as most tempting. Whether peer temptation reliably tracks expert-valid traps is exactly what our Stage 1 validity study is designed to test; it has not been run yet.</p>
         </div>
         <div class="why-card">
-          <h3>What a judge can check</h3>
+          <h3>What the teacher can check</h3>
           <ul class="check-list">
-            <li><span>01</span><div><strong>No authored content at runtime</strong><p>Students generate the traps. The server only validates lengths, rejects the correct answer, and counts votes.</p></div></li>
-            <li><span>02</span><div><strong>No LLM judge</strong><p>Votes and exit-ticket scoring are deterministic. The expert key is reference for the teacher, never shown to students.</p></div></li>
-            <li><span>03</span><div><strong>Auditable artifacts</strong><p>CSV and JSON include trap text, votes, authors and exit answers. A fresh clone can reproduce every demo number.</p></div></li>
-            <li><span>04</span><div><strong>Honest evaluation</strong><p>The only data shown in the demo is simulated and labelled. The classroom study is pre-specified (registration pending) and not run.</p></div></li>
+            <li><span>01</span><div><strong>Every trap is student-written</strong><p>Students generate the traps. The server checks the form, rejects the correct answer in common equivalent forms, and counts votes.</p></div></li>
+            <li><span>02</span><div><strong>No model decides</strong><p>Votes and exit-ticket scoring are deterministic. The expert key is for the teacher and is never shown to students.</p></div></li>
+            <li><span>03</span><div><strong>Export what happened</strong><p>CSV exports the trap table; JSON includes the full board, per-participant choices and exit answers, so a teacher can keep or share the session.</p></div></li>
+            <li><span>04</span><div><strong>Know what is demo</strong><p>The simulated class is labelled. The classroom study is planned, not run, and the app does not pretend otherwise.</p></div></li>
           </ul>
         </div>
       </section>
@@ -93,7 +93,7 @@
 
   <footer class="site-footer">
     <div><strong>Tempting</strong> <span>·</span> being wrong is the assignment.</div>
-    <div class="footer-note">Built for ConstructEd 2026. Local-first classroom prototype. Nicknames only, no accounts, no ads, no student data sent anywhere.</div>
+    <div class="footer-note">Built for ConstructEd 2026. Nicknames only, no accounts, no ads. A local copy keeps data on the teacher’s computer; this hosted demo keeps it in memory on the server.</div>
   </footer>
   <script type="module" src="app.js"></script>
 </body>
