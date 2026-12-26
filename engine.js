@@ -16,9 +16,9 @@ function numericValue(value) {
   s = s.replace(/\s*(?:centimet(?:er|re)s?|cms?|millimet(?:er|re)s?|mms?|met(?:er|re)s?|units?|u)$/i, '');
   s = s.replace(/\s+/g, '');
   if (s.endsWith('%')) { const n = Number(s.slice(0, -1)); return Number.isFinite(n) ? n / 100 : null; }
-  const fraction = s.match(/^([+-]?\d+(?:\.\d+)?)\/([+-]?\d+(?:\.\d+)?)$/);
+  const fraction = s.match(/^([+-]?(?:\d+(?:\.\d+)?|\.\d+))\/([+-]?(?:\d+(?:\.\d+)?|\.\d+))$/);
   if (fraction) { const n = Number(fraction[1]); const d = Number(fraction[2]); return d === 0 ? null : n / d; }
-  if (/^[+-]?\d+(?:\.\d+)?$/.test(s)) return Number(s);
+  if (/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(s)) return Number(s);
   return null;
 }
 function textValue(value) {
@@ -35,15 +35,22 @@ const CORRELATION_CORRECT_FORMS = new Set([
   'the study shows an association but not causation',
   'the study shows an association not causation'
 ]);
+const CORRECT_WORD_FORMS = {
+  fractions: new Set(['five sixths', 'five sixth', 'five over six', '5 sixths']),
+  algebra: new Set(['six', 'positive six', 'plus six']),
+  negatives: new Set(['five', 'positive five', 'plus five']),
+  perimeter: new Set(['twenty', 'twenty cm', 'twenty centimeters', 'twenty centimetres']),
+  probability: new Set(['one half', 'a half', 'half', 'one over two'])
+};
 function answerIsCorrect(concept, value) {
   const text = String(value ?? '').trim();
   if (text.toLowerCase() === String(concept.correctAnswer ?? '').trim().toLowerCase()) return true;
   const normalized = textValue(text);
-  if (normalized && normalized === textValue(concept.correctAnswer)) return true;
-  if (concept.id === 'correlation') return CORRELATION_CORRECT_FORMS.has(normalized);
+  if (concept.id === 'correlation') return normalized === textValue(concept.correctAnswer) || CORRELATION_CORRECT_FORMS.has(normalized);
+  if (normalized && CORRECT_WORD_FORMS[concept.id] && CORRECT_WORD_FORMS[concept.id].has(normalized)) return true;
   const a = numericValue(text);
   const b = numericValue(concept.correctAnswer);
-  return a !== null && b !== null && Math.abs(a - b) < 1e-3;
+  return a !== null && b !== null && Math.abs(a - b) < 0.005;
 }
 
 export function normalizeNickname(value) {
@@ -233,7 +240,7 @@ export function publicInfo(session) {
   return {
     code: session.code, exists: true, isDemo: Boolean(session.isDemo),
     participantCount: Object.keys(session.participants).length,
-    concepts: CONCEPTS.map((c) => ({ id: c.id, name: c.name, question: c.question, correctAnswer: c.correctAnswer }))
+    concepts: CONCEPTS.map((c) => ({ id: c.id, name: c.name, question: c.question }))
   };
 }
 
