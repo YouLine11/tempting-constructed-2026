@@ -48,6 +48,7 @@ test('nickname and trap validation fail closed with explicit codes', () => {
     ['perimeter', '20cm'], ['perimeter', '20 cm'], ['perimeter', '20.0 cm'], ['perimeter', '20'],
     ['probability', '1/2'], ['probability', '0.5'], ['probability', '50%'],
     ['correlation', 'Correlation does not imply causation.'],
+    ['probability', '.5'], ['algebra', 'six'], ['fractions', 'five sixths'], ['perimeter', 'twenty'], ['fractions', '0.83'],
   ];
   for (const [cid, text] of equivalentCorrect) {
     assert.throws(() => validateTrapInput(cid, { wrongAnswer: text, reason: 'Equivalent to the correct answer.' }), (e) => e.code === 'NOT_WRONG', cid + ' ' + text);
@@ -55,7 +56,7 @@ test('nickname and trap validation fail closed with explicit codes', () => {
   const stillWrong = [
     ['fractions', '2/5'], ['algebra', 'x = 14/3'], ['negatives', '-11'],
     ['perimeter', '24 cm'], ['perimeter', '24cm'], ['probability', '1/32'],
-    ['correlation', 'Breakfast causes higher scores.'],
+    ['correlation', 'Breakfast causes higher scores.'], ['negatives', '-5'], ['fractions', '-5/6'], ['perimeter', '-20 cm'], ['probability', '-1/2'], ['fractions', 'two fifths'],
   ];
   for (const [cid, text] of stillWrong) {
     assert.doesNotThrow(() => validateTrapInput(cid, { wrongAnswer: text, reason: 'A tempting wrong answer.' }), cid + ' ' + text);
