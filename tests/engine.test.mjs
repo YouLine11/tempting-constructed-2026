@@ -41,6 +41,25 @@ test('nickname and trap validation fail closed with explicit codes', () => {
     if (isCorrectEquivalent) assert.throws(() => validateTrapInput(cid, { wrongAnswer: text, reason: 'Equivalent to the correct answer.' }), (e) => e.code === 'NOT_WRONG', cid + ' ' + text);
     else assert.doesNotThrow(() => validateTrapInput(cid, { wrongAnswer: text, reason: 'A genuinely wrong answer.' }));
   }
+  const equivalentCorrect = [
+    ['fractions', '5/6'], ['fractions', '10/12'], ['fractions', '0.833333333'], ['fractions', '0.8333'],
+    ['algebra', 'x = 6'], ['algebra', '6'], ['algebra', '18/3'],
+    ['negatives', '+5'], ['negatives', '5.0'],
+    ['perimeter', '20cm'], ['perimeter', '20 cm'], ['perimeter', '20.0 cm'], ['perimeter', '20'],
+    ['probability', '1/2'], ['probability', '0.5'], ['probability', '50%'],
+    ['correlation', 'Correlation does not imply causation.'],
+  ];
+  for (const [cid, text] of equivalentCorrect) {
+    assert.throws(() => validateTrapInput(cid, { wrongAnswer: text, reason: 'Equivalent to the correct answer.' }), (e) => e.code === 'NOT_WRONG', cid + ' ' + text);
+  }
+  const stillWrong = [
+    ['fractions', '2/5'], ['algebra', 'x = 14/3'], ['negatives', '-11'],
+    ['perimeter', '24 cm'], ['perimeter', '24cm'], ['probability', '1/32'],
+    ['correlation', 'Breakfast causes higher scores.'],
+  ];
+  for (const [cid, text] of stillWrong) {
+    assert.doesNotThrow(() => validateTrapInput(cid, { wrongAnswer: text, reason: 'A tempting wrong answer.' }), cid + ' ' + text);
+  }
   assert.throws(() => validateTrapInput('fractions', { wrongAnswer: 'x'.repeat(81), reason: 'x' }), (e) => e.code === 'WRONG_ANSWER_TOO_LONG');
   assert.throws(() => validateTrapInput('fractions', { wrongAnswer: '2/5', reason: 'x'.repeat(281) }), (e) => e.code === 'REASON_TOO_LONG');
   assert.throws(() => validateTrapInput('fractions', { wrongAnswer: '2/5', reason: 'x', counterexample: 'y'.repeat(201) }), (e) => e.code === 'COUNTEREXAMPLE_TOO_LONG');
