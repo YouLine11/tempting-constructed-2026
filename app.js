@@ -489,9 +489,15 @@ document.addEventListener('submit', async (event) => {
     for (const c of state.concepts) { const choice = String(fd.get('choice-' + c.id) || ''); if (!choice) { toast('Answer all six exit-ticket questions before submitting.'); return; } answers.push({ conceptId: c.id, itemId: c.id + '-transfer', choiceId: choice }); }
     const btn = form.querySelector('button[type="submit"]'); if (btn) btn.disabled = true;
     try {
-      for (const answer of answers) await api('/api/sessions/' + code + '/transfer', { method: 'POST', body: { participantId, itemId: answer.itemId, choiceId: answer.choiceId } });
+      const already = new Set(Object.keys(state?.me?.myTransfer || {}));
+      for (const answer of answers) {
+        if (already.has(answer.itemId)) continue;
+        try { await api('/api/sessions/' + code + '/transfer', { method: 'POST', body: { participantId, itemId: answer.itemId, choiceId: answer.choiceId } }); }
+        catch (err) { if (err.status !== 409) throw err; }
+      }
       state = await api('/api/sessions/' + code + '/state?participant=' + encodeURIComponent(participantId));
-      toast('Exit ticket submitted.'); renderStudent(); window.scrollTo({ top: 0, behavior: 'auto' });
+      if (state.progress && state.progress.transferAnswered >= state.concepts.length) { toast('Exit ticket submitted.'); renderStudent(); window.scrollTo({ top: 0, behavior: 'auto' }); }
+      else { toast('Some answers did not send. Press Submit again.'); if (btn) btn.disabled = false; }
     } catch (err) { toast(err.message); if (btn) btn.disabled = false; }
   }
 });
