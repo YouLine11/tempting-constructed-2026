@@ -8,16 +8,43 @@ export const LIMITS = { nickname: 24, wrongAnswer: 80, reason: 280, counterexamp
 export function clampRate(n, d) { return d > 0 ? n / d : 0; }
 export function pct(x) { return Math.round((Number(x) || 0) * 1000) / 10; }
 
-function canonicalNumeric(value) {
-  let s = String(value ?? '').trim().toLowerCase().replace(/\s+/g, '');
-  if (s.startsWith('x=')) s = s.slice(2);
+const ANSWER_UNITS = /(?:centimet(?:er|re)s?|cms?|millimet(?:er|re)s?|mms?|met(?:er|re)s?|units?|u)$/;
+function numericValue(value) {
+  let s = String(value ?? '').trim().toLowerCase().replace(/\u2212/g, '-').replace(/\s+/g, ' ');
+  s = s.replace(/^x\s*=\s*/, '');
+  s = s.replace(/[.,;:]+$/g, '').trim();
+  s = s.replace(/\s*(?:centimet(?:er|re)s?|cms?|millimet(?:er|re)s?|mms?|met(?:er|re)s?|units?|u)$/i, '');
+  s = s.replace(/\s+/g, '');
   if (s.endsWith('%')) { const n = Number(s.slice(0, -1)); return Number.isFinite(n) ? n / 100 : null; }
-  const fraction = s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+  const fraction = s.match(/^([+-]?\d+(?:\.\d+)?)\/([+-]?\d+(?:\.\d+)?)$/);
   if (fraction) { const n = Number(fraction[1]); const d = Number(fraction[2]); return d === 0 ? null : n / d; }
-  if (/^-?\d+(?:\.\d+)?$/.test(s)) return Number(s);
+  if (/^[+-]?\d+(?:\.\d+)?$/.test(s)) return Number(s);
   return null;
 }
-function equivalentAnswer(a, b) { const ca = canonicalNumeric(a); const cb = canonicalNumeric(b); return ca !== null && cb !== null && Math.abs(ca - cb) < 1e-9; }
+function textValue(value) {
+  return String(value ?? '').toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+const CORRELATION_CORRECT_FORMS = new Set([
+  'breakfast is associated with higher scores but the study does not prove that breakfast causes them',
+  'breakfast is associated with higher scores but that does not prove that breakfast causes them',
+  'eating breakfast is associated with higher scores but the study does not prove that breakfast causes them',
+  'correlation does not imply causation',
+  'correlation is not causation',
+  'association is not causation',
+  'association does not imply causation',
+  'the study shows an association but not causation',
+  'the study shows an association not causation'
+]);
+function answerIsCorrect(concept, value) {
+  const text = String(value ?? '').trim();
+  if (text.toLowerCase() === String(concept.correctAnswer ?? '').trim().toLowerCase()) return true;
+  const normalized = textValue(text);
+  if (normalized && normalized === textValue(concept.correctAnswer)) return true;
+  if (concept.id === 'correlation') return CORRELATION_CORRECT_FORMS.has(normalized);
+  const a = numericValue(text);
+  const b = numericValue(concept.correctAnswer);
+  return a !== null && b !== null && Math.abs(a - b) < 1e-3;
+}
 
 export function normalizeNickname(value) {
   const nickname = String(value ?? '').replace(/[\u0000-\u001f\u007f]/g, '').trim().replace(/\s+/g, ' ');
@@ -37,7 +64,7 @@ export function validateTrapInput(conceptId, input) {
   if (!reason) throw new ValidationError('REASON_REQUIRED', 'Say why the wrong answer is tempting.');
   if (reason.length > LIMITS.reason) throw new ValidationError('REASON_TOO_LONG', 'Keep the reason to 280 characters or fewer.');
   if (counterexample.length > LIMITS.counterexample) throw new ValidationError('COUNTEREXAMPLE_TOO_LONG', 'Keep the optional check to 200 characters or fewer.');
-  if (wrongAnswer.toLowerCase() === concept.correctAnswer.trim().toLowerCase() || equivalentAnswer(wrongAnswer, concept.correctAnswer)) throw new ValidationError('NOT_WRONG', 'That is equivalent to the correct answer. Write the answer a classmate would wrongly pick.');
+  if (answerIsCorrect(concept, wrongAnswer)) throw new ValidationError('NOT_WRONG', 'That is the correct answer or an equivalent form. Write the answer a classmate would wrongly pick.');
   return { conceptId, wrongAnswer, reason, counterexample };
 }
 
