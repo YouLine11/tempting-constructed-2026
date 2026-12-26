@@ -48,7 +48,7 @@ async function api(path, options = {}) {
   if (participantToken) init.headers['x-participant-token'] = participantToken;
   if (options.body !== undefined) { init.headers['content-type'] = 'application/json'; init.body = JSON.stringify(options.body); }
   let res;
-  try { res = await fetch(path, init); } catch { throw new Error('The server is not reachable. Check that the teacher’s laptop is on the same Wi-Fi.'); }
+  try { res = await fetch(path, init); } catch { throw new Error('The server is not reachable. Check your connection and try again.'); }
   let data = null; try { data = await res.json(); } catch { /* non-JSON error */ }
   if (!res.ok) {
     const err = new Error(data?.error?.message || ('Request failed (' + res.status + ')'));
@@ -343,7 +343,7 @@ function renderJoinForm(isDemo) {
       <form id="joinForm" class="code-form">
         <label for="nicknameInput">Nickname (shown only to your teacher; hidden on the projector)</label>
         <div class="form-row"><input id="nicknameInput" name="nickname" type="text" maxlength="24" placeholder="e.g. Maya R." autocomplete="off" required><button class="btn btn-primary" type="submit">Join session</button></div>
-        <p class="fineprint">No account. Your nickname and responses live only on the teacher’s laptop for this session.</p>
+        <p class="fineprint">No account. Your nickname and responses are kept for this session only. A local copy keeps them on this computer; this hosted demo keeps them on the server.</p>
       </form>`}
     </div>`;
 }
@@ -386,7 +386,7 @@ function writeStageHtml() {
         <div class="author-kicker"><span>Concept ${i + 1} · pinned</span><span>${esc(c.name)}</span></div>
         <h2>${esc(c.question)}</h2>
         <div class="pinned-trap"><span class="trap-label">Your tempting trap</span><p class="trap-answer">${esc(mine.wrongAnswer)}</p><p class="trap-reason">${esc(mine.reason)}</p>${mine.counterexample ? `<p class="trap-check"><strong>Check:</strong> ${esc(mine.counterexample)}</p>` : ''}</div>
-        <p class="fineprint">Pinned. You can edit before a classmate votes; after the first vote it locks.</p>
+        <p class="fineprint">Pinned. It locks after the first classmate vote.</p>
       </article>`;
     }
     return `<article class="author-card">
