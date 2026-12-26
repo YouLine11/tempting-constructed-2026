@@ -6,7 +6,7 @@
 |---|---|---|
 | Six concepts each have one expert-keyed misconception, a transfer item with one correct choice, and four demo traps | Proven by construction | tests/engine.test.mjs; concepts.js |
 | Validation rejects blank, over-length and correct-answer traps; assigns exactly two balanced concepts per student | Proven by execution | tests/engine.test.mjs, tests/api.test.mjs |
-| A live session supports token-gated teacher board, join, author, edit-before-vote, one immutable vote per concept, no self-vote, trap lock on first vote, and a transfer answer that locks after first submit and leaks no correctness | Proven by execution (API tests); browser run not re-run after the 26 December UI changes | tests/api.test.mjs; tests/e2e.mjs |
+| A live session supports token-gated teacher board, join, author (API re-author before the first vote; no UI edit control), one immutable vote per concept, no self-vote, trap lock on first vote, and a transfer answer that locks after first submit and leaks no correctness | Proven by execution (API tests); browser run not re-run after the 26 December UI changes | tests/api.test.mjs; tests/e2e.mjs |
 | Student API state omits classmate names, expert key and unvoted counts | Proven by execution | tests/engine.test.mjs, tests/api.test.mjs |
 | Demo class is deterministic and labelled; 12 simulated students, 24 traps, 72 votes, 72 exit answers | Proven by execution | tests/engine.test.mjs |
 | Browser flow works end to end, exports CSV/JSON, hides names in projector mode | Last recorded run predates the final UI changes; not current evidence | tests/e2e.mjs |
